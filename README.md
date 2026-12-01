@@ -38,10 +38,10 @@ streamlit run streamlit_app.py
 ## Screenshots
 
 ### Ask a question
-![Q&A with citations](docs/ask.png)
+![Q&A with citations](docs/ask2.png)
 
 ### Find conflicts
 ![Conflict detection](docs/conflicts.png)
 
 ### User stories
-![User stories](docs/stories.png)
+![User stories](docs/userstory.png)
