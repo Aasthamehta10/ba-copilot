@@ -7,3 +7,4 @@ for s in report.stories:
     for criterion in s.acceptance_criteria:
         print(f"   - {criterion}")
     print()
+print("Expected 8 stories, got", len(report.stories))

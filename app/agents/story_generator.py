@@ -22,9 +22,13 @@ llm = ChatOpenAI(model="gpt-4o-mini", temperature=0).with_structured_output(Stor
 PROMPT = """You are a senior business analyst writing user stories.
 For EACH numbered requirement (like BR-01, BR-02) in the document below, write
 one user story in the form "As a <user>, I want <goal>, so that <benefit>".
+You must return one story for every requirement, BR-01 through BR-08. Do not stop after the first one.
 Then write 2 to 4 acceptance criteria in Given/When/Then form. Each criterion
 must be one testable condition that either passes or fails.
 Use only facts stated in the requirement. Do not invent numbers or rules.
+If a case is not covered by the requirement text, do not write a criterion for it.
+Mark boundary cases that the requirement leaves ambiguous by starting that
+criterion with "[Clarify]".
 Set requirement_id to the requirement's number and source to the document name.
 
 Document:
