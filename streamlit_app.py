@@ -1,12 +1,13 @@
 import streamlit as st
 from app.retrieval.qa import answer
 from app.agents.gap_detector import find_conflicts
+from app.agents.story_generator import generate_stories
 
 st.set_page_config(page_title="BA Copilot", layout="wide")
 st.title("BA Copilot")
 st.caption("Ask questions about your business documents and find contradictions between them.")
 
-tab_ask, tab_conflicts = st.tabs(["Ask a question", "Find conflicts"])
+tab_ask, tab_conflicts, tab_stories = st.tabs(["Ask a question", "Find conflicts", "User stories"])
 
 with tab_ask:
     question = st.text_input("Your question", placeholder="What is the minimum credit score?")
@@ -29,3 +30,15 @@ with tab_conflicts:
             }
             for c in report.conflicts
         ])
+
+
+with tab_stories:
+    if st.button("Generate user stories"):
+        with st.spinner("Writing stories..."):
+            report = generate_stories()
+        st.success(f"Generated {len(report.stories)} stories")
+        for s in report.stories:
+            st.subheader(s.requirement_id)
+            st.write(s.story)
+            for criterion in s.acceptance_criteria:
+                st.markdown(f"- {criterion}")
