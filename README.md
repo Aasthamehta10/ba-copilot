@@ -45,3 +45,12 @@ streamlit run streamlit_app.py
 
 ### User stories
 ![User stories](docs/userstory.png)
+
+
+
+
+### Version 2 (current): theme, sidebar, expandable cards
+
+| Ask a question | Find conflicts | User stories |
+|---|---|---|
+| ![Ask](docs/askv2.png) | ![Conflicts](docs/findconflictsv2.png) | ![Stories](docs/userstoryv2.png) |
