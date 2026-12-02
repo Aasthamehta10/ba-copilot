@@ -2,8 +2,25 @@ import streamlit as st
 from app.retrieval.qa import answer
 from app.agents.gap_detector import find_conflicts
 from app.agents.story_generator import generate_stories
+from pathlib import Path
+from app.ingestion.loader import load_document
+from app.ingestion.chunker import chunk_pages
+from app.retrieval.vectorstore import add_chunks, collection
 
 st.set_page_config(page_title="BA Copilot", page_icon="📋", layout="wide")
+
+@st.cache_resource
+def ensure_index():
+    if collection.count() == 0:
+        chunks = []
+        for f in Path("data").iterdir():
+            if f.is_file():
+                chunks.extend(chunk_pages(load_document(f), chunk_size=300, chunk_overlap=50))
+        add_chunks(chunks)
+    return collection.count()
+
+
+ensure_index()
 
 SEVERITY_ICON = {"HIGH": "🔴", "MEDIUM": "🟠", "LOW": "🟢"}
 EXAMPLES = [
