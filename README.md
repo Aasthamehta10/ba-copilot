@@ -1,3 +1,5 @@
+**Live demo:** https://ba-copilot10.streamlit.app/
+
 # BA Copilot
 
 An AI assistant for business analysts. It answers questions about policy and
